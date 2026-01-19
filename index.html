@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday 🎉</title>
+  <style>
+ /* Fullscreen image modal */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 999;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  justify-content: center;
+  align-items: center;
+}
+
+.modal img {
+  max-width: 90%;
+  max-height: 90%;
+  border-radius: 16px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+  animation: zoomIn 0.3s ease;
+}
+
+@keyframes zoomIn {
+  from { transform: scale(0.6); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+ body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #cc5567, #e71616);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      overflow-x: hidden;
+      padding: 20px 0;
+    }
+
+    .card {
+      background: white;
+      padding: 35px 25px;
+      border-radius: 24px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+      max-width: 460px;
+      width: 92%;
+      animation: popIn 1s ease-out;
+    }
+
+    h1 {
+      font-size: 2.3rem;
+      margin: 10px 0;
+      color: #ff5e78;
+    }
+
+    h2 {
+      font-size: 1.35rem;
+      margin: 5px 0 15px;
+      color: #555;
+      font-weight: 500;
+    }
+
+    p {
+      font-size: 1.05rem;
+      color: #444;
+      margin-bottom: 18px;
+      line-height: 1.6;
+    }
+
+    .emoji {
+      font-size: 3rem;
+      animation: bounce 1.5s infinite;
+    }
+
+/* Main profile photo with animated border */
+.photo {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin: 15px auto 20px;
+  display: block;
+
+  border: 5px solid transparent;
+  background:
+    linear-gradient(white, white) padding-box,
+    linear-gradient(270deg, #ff5e78, #ffb347, #ff5e78) border-box;
+  animation: borderMove 3s linear infinite;
+}
+
+@keyframes borderMove {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 100% 50%;
+  }
+}
+
+    /* Gallery */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 20px 0 25px;
+    }
+
+    .gallery img {
+      width: 100%;
+      height: 95px;
+      object-fit: cover;
+      border-radius: 14px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .gallery img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+
+    .footer {
+      margin-top: 20px;
+      font-size: 0.95rem;
+      color: #666;
+    }
+
+    .from {
+      margin-top: 10px;
+      font-weight: bold;
+      color: #ff5e78;
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.5); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+
+    /* Confetti */
+    .confetti {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      animation: fall 4s linear infinite;
+      opacity: 0.85;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-100px) rotate(0deg); }
+      100% { transform: translateY(110vh) rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="emoji">🎂🎉</div>
+
+    <!-- Background music -->
+    <audio id="bgMusic" autoplay loop>
+      <source src="birthday.mp3" type="audio/mpeg" />
+    </audio>
+    <button onclick="toggleMusic()" style="margin:10px 0;padding:8px 14px;border:none;border-radius:20px;background:#ff5e78;color:white;cursor:pointer;">🔊 Music On/Off</button>
+
+    <!-- Main photo -->
+    <img src="samia.jpg" alt="Samia" class="photo" onclick="openModal('samia.jpg')" />
+
+    <h1>Happy Birthday, Samia! 🎈</h1>
+    <h2>My Dear something 💖</h2>
+
+    <p>
+      Shuvo Jonmodin, SAMU! 💫<br />
+      Ami kono somoy tor kase priority pai nai and ahon ami oitar asa o
+      kori na ,asa kori na kotha ta thik oita na ami manay nisi.
+      tumar kase ami ki jani na but tumi amr life er best akta part 
+      tumi jodi boli tumi amr life a amon akta somoy sila johon amr sob kisu
+      ulta palta hoiya silo .tumi hoyto amake ahon ar friend o mone koro na 
+      karon amr karone tumar life e onek problem hoitase .ami asar por thake 
+      tumar joto bipod ar kharap somoy sob ak sathe astase .jai hok ajke ai sondor din ta 
+      poran kotha bole tumar mood nosto korbo na.Ami chai tumi always happy thako.
+      Ami tumar hoiya do thakar joggota nai kinto tumare aktu valo lagar karon jodi hoite partam.jak bad dew 
+      Again Happy birthday samu 💖
+    </p>
+
+    <!-- Photo Gallery -->
+    <div class="gallery">
+      <!-- Samia's photos -->
+      <img src="samia1.jpg" alt="Samia memory 1" onclick="openModal('samia1.jpg')" />
+      <img src="samia2.jpg" alt="Samia memory 2" onclick="openModal('samia2.jpg')" />
+      <img src="samia3.jpg" alt="Samia memory 3" onclick="openModal('samia3.jpg')" />
+      <img src="samia4.jpg" alt="Samia memory 4" onclick="openModal('samia4.jpg')" />
+      <img src="samia5.jpg" alt="Samia memory 5" onclick="openModal('samia5.jpg')" />
+      <img src="samia6.jpg" alt="Samia memory 6" onclick="openModal('samia6.jpg')" />
+    </div>
+
+    <p>
+      Ajker din sodo tumar 💐<br />
+      Enjoy koro, onek✨
+    </p>
+
+    <div class="footer">
+      📅 20 January 2026
+      <div class="from">— From Siam 💙</div>
+    </div>
+  </div>
+
+  <!-- Confetti Elements -->
+  <script>
+    function toggleMusic() {
+      const music = document.getElementById('bgMusic');
+      if (music.paused) {
+        music.play();
+      } else {
+        music.pause();
+      }
+    }
+
+
+    for (let i = 0; i < 35; i++) {
+      const confetti = document.createElement('div');
+      confetti.className = 'confetti';
+      confetti.style.left = Math.random() * 100 + 'vw';
+      confetti.style.backgroundColor = 'hsl(' + Math.random() * 360 + ', 100%, 50%)';
+      confetti.style.animationDelay = Math.random() * 4 + 's';
+      confetti.style.width = confetti.style.height = Math.random() * 8 + 6 + 'px';
+      document.body.appendChild(confetti);
+    }
+  </script><script>
+  function openModal(src) {
+    document.getElementById("modalImg").src = src;
+    document.getElementById("imgModal").style.display = "flex";
+  }
+
+  function closeModal() {
+    document.getElementById("imgModal").style.display = "none";
+  }
+</script>
+
+  <div class="modal" id="imgModal" onclick="closeModal()">
+  <img id="modalImg" src="">
+</div>
+
+</body>
+</html>
